@@ -1,7 +1,15 @@
-import google.generativeai as genai
+import os
 
-# ⚠️ Replace with your real API key from MakerSuite
-genai.configure(api_key="API_KEY")
+import google.generativeai as genai
+from dotenv import load_dotenv
+
+load_dotenv()
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+if not GOOGLE_API_KEY:
+    raise RuntimeError("Set GOOGLE_API_KEY in your local environment before running this test.")
+
+genai.configure(api_key=GOOGLE_API_KEY)
 models = genai.list_models(model_name="gemini-2.5-pro")
 
 for model in models:
